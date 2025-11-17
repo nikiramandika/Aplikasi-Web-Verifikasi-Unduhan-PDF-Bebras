@@ -1,0 +1,31 @@
+# Deny all access to this folder and its contents
+Require all denied
+
+# Prevent directory listing
+Options -Indexes
+
+# Block all file access
+<Files "*">
+    Require all denied
+</Files>
+
+# Block access to JSON files specifically
+<Files "*.json">
+    Require all denied
+</Files>
+
+# Hide .htaccess file
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Additional security rules
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# Set proper file permissions
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
